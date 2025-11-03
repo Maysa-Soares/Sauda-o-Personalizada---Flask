@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Formulário Saudação</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+    <style>
+        .container-saudacao {
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 2rem;
+            background: bege;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <div class="container-saudacao">
+        <h1 class="mb-4 text-center">Digite seu nome e cor favorita!</h1>
+            <form method="POST" action="{{ url_for('processo') }}">
+                <div class="mb-3">
+                    <label for="nome" class="form-label">Nome:</label>
+                    <input type="text" id="nome" name="nome" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label for="cor" class="form-label">Cor favorita:</label>
+                    <input type="text" id="cor" name="cor" class="form-control" required />
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Enviar</button>
+             </form>
+
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="alert alert-success mt-4" role="alert">
+                    {% for message in messages %}
+                        {{ message }}<br />
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+    </div>
+
+</body>
+</html>
